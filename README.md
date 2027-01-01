@@ -4,7 +4,7 @@
 
 《异星探险家》（Astroneer 1.47.12.0 Shipping / UE 4.27 / UE4SS v4.0.0）的**连续等高球面整平** UE4SS 模组。
 
-与 3D 歌词项目完全独立：本仓库只包含平地工具 `SphericalFlatten`，不包含任何歌词模组文件。
+与 3D 歌词项目完全独立：本仓库只包含平地工具 `SphericalFlatten`，不包含任何歌词模组文件；3D 歌词仓库见 [AstroneerLyric3D](https://github.com/RongYing54/AstroneerLyric3D)。
 
 ## 功能
 
@@ -20,16 +20,22 @@
 
 ```
 SphericalFlatten/
-  Scripts/main.lua   # 模组主逻辑（约 86KB）
-  config.lua         # 用户配置
-  enabled.txt        # UE4SS 模组启用标记
-mods.txt             # UE4SS mods.txt 示例（包含 SphericalFlatten : 1）
+  Scripts/main.lua          # 入口加载器：拼接并运行三段脚本
+  Scripts/main.part1.lua    # 原始主逻辑 1/3（约 23KB）
+  Scripts/main.part2.lua    # 原始主逻辑 2/3（约 26KB）
+  Scripts/main.part3.lua    # 原始主逻辑 3/3（约 31KB）
+  config.lua                # 用户配置
+  enabled.txt               # UE4SS 模组启用标记
+mods.txt                    # UE4SS mods.txt 示例（包含 SphericalFlatten : 1）
 ```
+
+> 说明：原始 `main.lua` 约 86KB，为通过 GitHub 网页连接器上传，按行完整拆为 `main.part1/2/3.lua`（三段均为原始脚本逐字节分片），入口 `main.lua` 在运行时按顺序拼接并以原脚本源名执行，功能与原始单文件版本一致。
 
 ## 安装
 
 1. 将 `SphericalFlatten` 文件夹放到：
    `...\ASTRONEER\Astro\Binaries\Win64\ue4ss\Mods\SphericalFlatten\`
+   注意 `Scripts` 目录下必须有 `main.lua` 以及 `main.part1.lua`、`main.part2.lua`、`main.part3.lua` 四个文件。
 2. 确认 `ue4ss\Mods\mods.txt` 中包含：
    ```
    SphericalFlatten : 1
